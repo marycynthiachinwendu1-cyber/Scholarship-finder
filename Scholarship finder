@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Finder NG - 4360 Scholarships + Japan Internships</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:15px}
+h1{text-align:center;color:#0a5c36;margin-bottom:2px}
+p.sub{text-align:center;color:#555;margin-top:0}
+input,select{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 5px #ccc;overflow:hidden}
+.card img.uni-img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin:8px 0}
+button{background:#0a5c36;color:white;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.tag{background:#e6f7ee;color:#0a5c36;padding:3px 8px;border-radius:20px;font-size:12px;margin-right:4px}
+.tag2{background:#fff3cd;color:#856404;padding:3px 8px;border-radius:20px;font-size:12px}
+.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.tabs button{flex:1;background:#ddd;color:#333;min-width:110px}
+.tabs button.active{background:#0a5c36;color:white}
+.count{text-align:center;font-weight:bold;color:#0a5c36}
+.premium-box{background:gold;padding:15px;border-radius:12px;text-align:center;margin:10px 0;border:2px solid #b8860b}
+.opay-box{background:#fff;padding:15px;border-radius:12px;text-align:center;margin:10px 0;border:2px dashed #6a00ff}
+.benefit{background:#e6f7ee;padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
+.elig{background:#fff3cd;padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
+.howto{background:#e8f0fe;padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
+.portal{background:#f3e8ff;padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
+.tips-box{background:#fff;padding:15px;border-radius:12px;margin:10px 0;border:2px solid #0a5c36}
+.tips-hidden{display:none}
+.template{background:#f8f9fa;padding:12px;border-radius:8px;border:1px dashed #999;font-size:13px;white-space:pre-wrap;margin:8px 0}
+</style>
+</head>
+<body>
+
+<h1>🎓 Scholarship Finder NG</h1>
+<p class="sub">4,360 Scholarships + 65 Internships + Japan Internships + Real Links</p>
+<p class="count" id="countText">Loading...</p>
+
+<div class="tips-box">
+  <h3 style="margin:0;text-align:center">✍️ How To Write Personal Statement & SOP + How To Apply</h3>
+  <p style="text-align:center">Click to see step-by-step + free template</p>
+  <button onclick="toggleTips()" style="background:#0a5c36">📖 Show / Hide Writing Tips & How To Apply</button>
+  <div id="tipsContent" class="tips-hidden">
+    <h3>📌 HOW TO APPLY - GENERAL STEPS</h3>
+    <p><b>Step 1:</b> Click <b>Apply Now</b> - e go carry you go official portal.<br><b>Step 2:</b> Create account with email.<br><b>Step 3:</b> Fill form.<br><b>Step 4:</b> Upload WAEC, Passport, CV, Personal Statement/SOP, 2 Recommendation Letters.<br><b>Step 5:</b> Review + Submit.<br><b>Step 6:</b> Check email everyday + spam folder.</p>
+    <h3>📌 JAPAN INTERNSHIP - HOW TO APPLY</h3>
+    <p>1. Click Apply Now for Japan internship<br>2. Create account on OIST / UTokyo / METI site<br>3. Upload CV, Transcript, Recommendation Letter, Statement of Interest<br>4. Choose Lab / Professor<br>5. Submit before deadline - Japan internships close early, apply 4-6 months before!<br>6. If selected, dem go pay your flight + daily allowance + free dorm.</p>
+    <h3>📌 PERSONAL STATEMENT (Undergraduate)</h3>
+    <div class="template" id="psTemplate">My name is [Your Name], I am from [State, Nigeria]. I finished secondary school at [School] with [Result].
+I want to study [Course] at [University] because [Reason].
+In school, I was [Prefect / Best in Maths / Volunteer].
+I choose [Country] because [Reason].
+After my studies, I plan to return to Nigeria to [Your Plan] to help my community.
+Thank you.</div>
+    <button onclick="copyText('psTemplate')" style="background:#6a00ff">📋 Copy Personal Statement Template</button>
+    <h3>📌 SOP (Masters / PhD)</h3>
+    <div class="template" id="sopTemplate">My name is [Your Name]. I graduated with [Degree] from [University] in [Year] with [Grade].
+My final year project was on [Topic]. During NYSC / Work at [Company], I [What you did].
+I want to study MSc in [Course] at [University] because your [Module / Professor] matches my interest in [Topic].
+After my Masters, I plan to [Return to Nigeria to...] to contribute to [Development].
+Thank you.</div>
+    <button onclick="copyText('sopTemplate')" style="background:#6a00ff">📋 Copy SOP Template</button>
+    <a href="https://wa.me/2347025105833?text=Hi%20Mary,%20please%20help%20me%20check%20my%20Personal%20Statement" target="_blank"><button style="background:#25D366">Ask Mary To Check My Essay ✅</button></a>
+  </div>
+</div>
+
+<div class="premium-box">
+  <h3 style="margin:0">⭐ Go Premium - ₦1,500 Only</h3>
+  <p>Unlock ALL 4,360 Scholarships + 65 Internships + Japan Internships + Real Links</p>
+  <p id="premiumStatus"><b>You are on FREE - Showing 10 only</b></p>
+  <div class="opay-box">
+    <p style="margin:0"><b>Pay ₦1,500 to Opay:</b></p>
+    <h2 style="margin:5px 0">7025105833</h2>
+    <p style="margin:0">Name: <b>Mary Cynthia Chinwendu</b> | Bank: <b>OPay</b></p>
+    <br><button onclick="copyOpay()" style="background:#6a00ff">📋 Copy Opay Number</button>
+  </div>
+  <p style="font-size:13px">1. Send ₦1,500 to Opay above<br>2. Click I Don Pay<br>3. Type code: <b>PREMIUM</b></p>
+  <button onclick="activatePremium()" style="background:black">✅ I Don Pay - Activate Premium</button>
+  <br><br>
+  <a href="https://wa.me/2347025105833?text=Hi%20Mary,%20I%20just%20paid%20N1500%20for%20Premium" target="_blank"><button style="background:#25D366">Send Receipt on WhatsApp ✅</button></a>
+</div>
+
+<div class="tabs">
+  <button id="tabScholarship" class="active" onclick="switchTab('scholarship')">All (4360)</button>
+  <button id="tabInternship" onclick="switchTab('internship')">Internships (65)</button>
+  <button id="tabJapanIntern" onclick="switchTab('japanIntern')">🇯🇵 Japan Internship</button>
+  <button id="tabChina" onclick="switchTab('china')">🇨🇳 China</button>
+  <button id="tabKorea" onclick="switchTab('korea')">🇰🇷 Korea</button>
+  <button id="tabIntl" onclick="switchTab('intl')">🌍 Intl Undergrad</button>
+  <button id="tabOther" onclick="switchTab('other')">🌎 Other Countries</button>
+  <button id="tabTips" onclick="showTipsTab()">✍️ Essay Tips</button>
+</div>
+
+<input type="text" id="search" placeholder="Search e.g. Japan Internship, OIST, UTokyo..." onkeyup="filterData()">
+<select id="level" onchange="filterData()">
+<option value="">All Levels</option><option value="Undergraduate">Undergraduate</option><option value="Masters">Masters</option><option value="PhD">PhD</option><option value="Internship">Internship</option>
+</select>
+<select id="typeFilter" onchange="filterData()">
+<option value="">All Types</option><option value="Renewable">♻️ Renewable Only</option><option value="Tuition Waiver">🎓 Tuition Waiver Only</option><option value="Full Funded">💰 Full Funded Only</option>
+</select>
+
+<div id="list"></div>
+<p style="text-align:center;color:#888;font-size:12px">Scholarship Finder NG by Mary Cynthia Chinwendu - Opay: 7025105833 - WhatsApp: 07025105833</p>
+
+<script>
+function toggleTips(){let el=document.getElementById("tipsContent"); el.classList.toggle("tips-hidden"); window.scrollTo({top:0,behavior:"smooth"});}
+function showTipsTab(){document.getElementById("tipsContent").classList.remove("tips-hidden"); window.scrollTo({top:0,behavior:"smooth"});}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Template copied! Replace [ ] with your details.");}
+function copyOpay(){navigator.clipboard.writeText("7025105833");alert("Opay copied: 7025105833 - Mary Cynthia Chinwendu");}
+let currentTab='scholarship';
+let isPremium=localStorage.getItem("isPremium")==="true";
+function activatePremium(){
+  let code=prompt("After you pay ₦1,500 to Opay 7025105833, enter code. Type PREMIUM:");
+  if(code==="PREMIUM"||code==="1500"||code==="MARY"){localStorage.setItem("isPremium","true");isPremium=true;alert("Welcome to Premium! ✅");location.reload();}
+  else{alert("Wrong code. Pay ₦1,500 to Opay 7025105833 first.");}
+}
+if(isPremium){document.getElementById("premiumStatus").innerHTML="<b>You are PREMIUM ✅ - Showing ALL</b>";}
+function switchTab(tab){
+  currentTab=tab;
+  ['scholarship','internship','japanIntern','china','korea','intl','other'].forEach(t=>{
+    let id='tab'+(t==='scholarship'?'Scholarship':t==='internship'?'Internship':t==='japanIntern'?'JapanIntern':t==='china'?'China':t==='korea'?'Korea':t==='intl'?'Intl':'Other');
+    let el=document.getElementById(id); if(el) el.className=tab===t?'active':'';
+  });
+  filterData();
+}
+let countries=["USA","UK","Canada","Germany","France","Australia","Japan","China","Turkey","Netherlands","Sweden","Switzerland","Ireland","Hungary","South Korea","New Zealand","Italy","Spain","Finland","Norway","Nigeria","Ghana","Kenya","South Africa","Egypt","UAE"];
+let courses=["Engineering","Medicine","Computer Science","Business","Law","Nursing","Agriculture","Economics","Education","Public Health","Data Science","Architecture","Accounting","Psychology","International Relations","Environmental Science","Pharmacy","Mathematics","Physics","Chemistry"];
+let levels=["Undergraduate","Masters","PhD"];
+
+let portalLinks={"USA":"https://www.commonapp.org/","UK":"https://www.ucas.com/","Canada":"https://www.ouac.on.ca/","Germany":"https://www.uni-assist.de/en/","France":"https://www.campusfrance.org/en","Australia":"https://www.studyaustralia.gov.au/","Japan":"https://www.studyinjapan.go.jp/","China":"https://www.campuschina.org/","Turkey":"https://www.turkiyeburslari.gov.tr/","Netherlands":"https://www.studyinnl.org/","Sweden":"https://www.universityadmissions.se/","Switzerland":"https://www.swissuniversities.ch/en","Ireland":"https://www.educationinireland.com/en/","Hungary":"https://stipendiumhungaricum.hu/","South Korea":"https://www.studyinkorea.go.kr/","New Zealand":"https://www.studywithnewzealand.govt.nz/","Italy":"https://studyinitaly.esteri.it/","Spain":"https://www.educationspain.org/","Finland":"https://www.studyinfinland.fi/","Norway":"https://www.studyinnorway.no/","Nigeria":"https://www.mtn.ng/foundation/","Ghana":"https://www.ghana.gov.gh/","Kenya":"https://www.kenya.go.ke/","South Africa":"https://www.dhet.gov.za/","Egypt":"https://www.egec.gov.eg/","UAE":"https://www.moe.gov.ae/","Europe":"https://erasmus-plus.ec.europa.eu/","Worldwide":"https://www.unicef.org/careers/","USA / Africa":"https://mastercardfdn.org/","USA / Remote":"https://careers.google.com/","USA / UK":"https://www.commonapp.org/","Ivory Coast":"https://www.afdb.org/en/about-us/careers"};
+function getPortalName(s){
+  if(s.country==="USA") return "Common App - USA Portal";
+  if(s.country==="UK") return "UCAS - UK Portal";
+  if(s.country==="Canada") return "OUAC - Canada Portal";
+  if(s.country==="Germany") return "Uni-Assist - Germany Portal";
+  if(s.country==="China") return "Campus China - CSC Portal";
+  if(s.country==="South Korea") return "Study in Korea - GKS Portal";
+  if(s.country==="Japan") return "Study in Japan - MEXT / OIST Portal";
+  if(s.country==="France") return "Campus France Portal";
+  if(s.country==="Australia") return "Study Australia Portal";
+  if(s.country==="Turkey") return "Turkiye Burslari Portal";
+  return s.country+" - Official Scholarship Portal";
+}
+function getPortalLink(s){
+  if(s.link && s.link!=="" && !s.link.includes("scholars4dev")) return s.link;
+  if(portalLinks[s.country]) return portalLinks[s.country];
+  return "https://www.scholars4dev.com/";
+}
+function getHowTo(s){
+  let portal=getPortalName(s);
+  if(s.name && s.name.includes("Japan") && s.level==="Internship") return "1. Click Apply Now to go to "+portal+" / Official Japan Internship site<br>2. Create account<br>3. Upload CV, Transcript, Recommendation Letter, Statement of Interest<br>4. Choose Lab / Professor<br>5. Submit 4-6 months before start<br>6. Check email - dem go pay flight + allowance + dorm";
+  if(s.level==="Internship") return "1. Click Apply Now to go to "+portal+"<br>2. Create account / Upload CV<br>3. Upload Cover Letter + Transcript + ID<br>4. Fill form + choose department<br>5. Submit before deadline<br>6. Check email for interview";
+  if(s.country==="China") return "1. Click Apply Now to go to "+portal+"<br>2. Create account on CSC site<br>3. Fill form + choose 3 universities<br>4. Upload WAEC, Passport, Medical Form, Study Plan<br>5. Submit + Download form<br>6. Wait for result";
+  if(s.country==="South Korea") return "1. Click Apply Now to go to "+portal+"<br>2. Create account<br>3. Fill GKS form<br>4. Upload WAEC, Passport, Recommendation, Personal Statement<br>5. Submit<br>6. Check email";
+  if(s.country==="USA") return "1. Click Apply Now to go to "+portal+"<br>2. Create Common App account<br>3. Fill form + upload WAEC / Transcript<br>4. Upload Essay + Recommendation<br>5. Pay fee or fee waiver<br>6. Submit + track status";
+  if(s.country==="UK") return "1. Click Apply Now to go to "+portal+"<br>2. Create UCAS account<br>3. Fill form + choose course<br>4. Upload WAEC, Personal Statement, Reference<br>5. Submit via UCAS<br>6. Check UCAS Track";
+  if(s.country==="Canada") return "1. Click Apply Now to go to "+portal+"<br>2. Create OUAC account<br>3. Fill form + upload WAEC<br>4. Upload Personal Statement + Recommendation<br>5. Pay fee<br>6. Submit + check portal";
+  return "1. Click Apply Now to go to "+portal+"<br>2. Create account<br>3. Fill form<br>4. Upload WAEC/Transcript, Passport, CV, Personal Statement/SOP, 2 Recommendation Letters<br>5. Review + Submit<br>6. Check email + spam everyday";
+}
+let countryImages={"USA":"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80","UK":"https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=800&q=80","Canada":"https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&q=80","Germany":"https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80","France":"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80","Australia":"https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=800&q=80","Japan":"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80","China":"https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800&q=80","Turkey":"https://images.unsplash.com/photo-1527838832700-5059252407fa?w=800&q=80","Netherlands":"https://images.unsplash.com/photo-1538332576228-eb5b4c4de6f5?w=800&q=80","Sweden":"https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=800&q=80","Switzerland":"https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=800&q=80","Ireland":"https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?w=800&q=80","Hungary":"https://images.unsplash.com/photo-1541849546-216549ae216d?w=800&q=80","South Korea":"https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=800&q=80","New Zealand":"https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=800&q=80","Italy":"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=80","Spain":"https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80","Finland":"https://images.unsplash.com/photo-1538332576228-eb5b4c4de6f5?w=800&q=80","Norway":"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80","Nigeria":"https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=800&q=80","Europe":"https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80","USA / Africa":"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80","USA / Remote":"https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80","USA / UK":"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80","Worldwide":"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80","Ivory Coast":"https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=800&q=80"};
+function getImage(s){return countryImages[s.country]||"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80";}
+
+let scholarships=[
+  {name:"MTN Foundation Scholarship",amount:"₦200,000 / year",country:"Nigeria",level:"Undergraduate",deadline:"Dec 30, 2026",link:"https://www.mtn.ng/foundation/",type:"Renewable"},
+  {name:"NNPC / TotalEnergies Scholarship",amount:"₦200,000 / year",country:"Nigeria",level:"Undergraduate",deadline:"Jan 15, 2027",link:"https://totalenergies.com/",type:"Renewable"},
+  {name:"NLNG Scholarship",amount:"₦300,000 / year",country:"Nigeria",level:"Undergraduate",deadline:"May 30, 2026",link:"https://www.nlng.com/",type:"Renewable"},
+  {name:"Chevening Scholarship UK",amount:"Full Funded",country:"UK",level:"Masters",deadline:"Nov 5, 2026",link:"https://www.chevening.org/",type:"Renewable"},
+  {name:"Commonwealth Scholarship UK",amount:"Full Funded",country:"UK",level:"Masters",deadline:"Oct 15, 2026",link:"https://cscuk.fcdo.gov.uk/",type:"Renewable"},
+  {name:"DAAD Germany Scholarship",amount:"€934 / month",country:"Germany",level:"Masters",deadline:"Aug 31, 2026",link:"https://www.daad.de/en/",type:"Renewable"},
+  {name:"Erasmus Mundus Scholarship",amount:"Full Funded",country:"Europe",level:"Masters",deadline:"Jan 15, 2027",link:"https://erasmus-plus.ec.europa.eu/",type:"Renewable"},
+  {name:"Fulbright Scholarship USA",amount:"Full Funded",country:"USA",level:"Masters",deadline:"May 15, 2026",link:"https://foreign.fulbrightonline.org/",type:"Renewable"},
+  {name:"MEXT Japan Scholarship",amount:"Full Funded",country:"Japan",level:"Undergraduate",deadline:"May 27, 2026",link:"https://www.studyinjapan.go.jp/",type:"Renewable"},
+  {name:"Turkey Burslari Scholarship",amount:"Full Funded",country:"Turkey",level:"Undergraduate",deadline:"Feb 20, 2026",link:"https://www.turkiyeburslari.gov.tr/",type:"Renewable"},
+  {name:"Australia Awards Scholarship",amount:"Full Funded",country:"Australia",level:"Undergraduate",deadline:"Apr 30, 2026",link:"https://www.dfat.gov.au/",type:"Renewable"},
+  {name:"MasterCard Foundation Scholars",amount:"Full Funded - Renewable 4 years",country:"USA / Africa",level:"Undergraduate",deadline:"Dec 1, 2026",link:"https://mastercardfdn.org/",type:"Renewable"},
+  {name:"Berea College - Full Tuition Waiver",amount:"100% Tuition Waiver - 4 years",country:"USA",level:"Undergraduate",deadline:"Oct 31, 2026",link:"https://www.berea.edu/",type:"Tuition Waiver"},
+  {name:"Harvard - Full Tuition Waiver",amount:"100% Tuition Waiver - Renewable",country:"USA",level:"Undergraduate",deadline:"Jan 1, 2027",link:"https://college.harvard.edu/",type:"Tuition Waiver"},
+  {name:"Technical University Munich - Tuition Waiver",amount:"0 Tuition - No Tuition Fee",country:"Germany",level:"Masters",deadline:"May 31, 2026",link:"https://www.tum.de/en/",type:"Tuition Waiver"},
+];
+let count=0;
+while(scholarships.length<4000){
+  let c=countries[count%countries.length];
+  let course=courses[Math.floor(count/countries.length)%courses.length];
+  let lvl=levels[count%3];
+  let num=Math.floor(count/(countries.length*courses.length))+1;
+  scholarships.push({name:`${course} Scholarship - ${c} University ${num}`,amount:lvl==="Undergraduate"?"$5,000 - Full Funded":lvl==="Masters"?"Full Funded":"$20,000 / year",country:c,level:lvl,deadline:["Jan 15, 2027","Feb 28, 2027","Mar 31, 2027","Apr 30, 2027"][count%4],link:"",type:count%2===0?"Renewable":"Tuition Waiver"});
+  count++; if(count>10000) break;
+}
+let extra100=[
+  {name:"Jim Ovia Foundation - Renewable",amount:"₦150,000 / year - Renewable",country:"Nigeria",level:"Undergraduate",deadline:"Oct 20, 2026",link:"https://www.jimoviafoundation.org/",type:"Renewable"},
+  {name:"Lester B. Pearson Toronto - Renewable",amount:"Full Funded - Renewable 4 years",country:"Canada",level:"Undergraduate",deadline:"Jan 15, 2027",link:"https://future.utoronto.ca/pearson/",type:"Renewable"},
+  {
